@@ -1,0 +1,6 @@
+#!name=Reloc防回弹
+#!desc=Block Apple Wi-Fi/Cell location verification domains (gs-loc) to stabilize long-distance virtual GPS without breaking Apple Maps. 请按需开启
+
+[Rule]
+DOMAIN,gs-loc.apple.com,REJECT
+DOMAIN,gs-loc-cn.apple.com,REJECT
