@@ -3,12 +3,12 @@
 #!author=Codex
 #!homepage=https://www.v2ex.com/mission/daily
 #!icon=https://www.v2ex.com/favicon.ico
-#!arguments=SCRIPT_URL=https%3A%2F%2Fraw.githubusercontent.com%2FPhowx%2FRules%2Fmain%2Fscripts%2Fv2ex.js&CRON=0%209%20*%20*%20*&DEBUG=false
+#!arguments=DEBUG:false
 #!arguments-desc=DEBUG 设置为 true 时输出脱敏调试日志。
 
 [Script]
-V2EX Cookie = type=http-request, pattern=^https://(?:www|edge)\.v2ex\.com/(?:member/[^/?#]+|mission/daily)(?:[/?#].*)?$, requires-body=0, max-size=0, script-path=%SCRIPT_URL%, timeout=10
-V2EX 签到 = type=cron, cronexp="%CRON%", script-path=%SCRIPT_URL%, argument=%DEBUG%, timeout=90
+V2EX Cookie = type=http-request, pattern=^https://(?:www|edge)\.v2ex\.com/(?:member/[^/?#]+|mission/daily)(?:[/?#].*)?$, requires-body=0, max-size=0, script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/v2ex.js, timeout=10
+V2EX 签到 = type=cron, cronexp="1 9 * * *%", script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/v2ex.js, argument=%DEBUG%, timeout=90
 
 [MITM]
 hostname = %APPEND% www.v2ex.com, edge.v2ex.com
