@@ -1,14 +1,14 @@
 #!name=Tekqart 每日打卡
-#!desc=登录品技后打开“天天打卡”页面抓取 Cookie，再由 cron 自动打卡。
+#!desc=需要更新 Cookie 时开启 CAPTURE，登录品技后打开“天天打卡”页面，抓取后可关闭。定时打卡使用已保存的登录状态。
 #!author=Codex
 #!homepage=https://www.tekqart.com/plugin.php?id=zqlj_sign
 #!icon=https://www.tekqart.com/favicon.ico
-#!arguments=DEBUG:false
-#!arguments-desc=DEBUG 设置为 true 时输出脱敏调试日志。
+#!arguments=DEBUG:false,CRON:20 9 * * *,CAPTURE:false
+#!arguments-desc=CAPTURE 设为 true 开启 Cookie 抓取，抓取后设回 false。CRON 为打卡时间，例如 30 8 * * * 表示每天 08:30。DEBUG 设置为 true 时输出脱敏调试日志。
 
 [Script]
-Tekqart Cookie = type=http-request, pattern=^https://www\.tekqart\.com/plugin\.php\?id=zqlj_sign(?:&.*)?$, requires-body=0, max-size=0, script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/tekqart.js, timeout=10
-Tekqart 打卡 = type=cron, cronexp="20 9 * * *", script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/tekqart.js, argument=%DEBUG%, timeout=60
+#!REQUIREMENT "'{{{CAPTURE}}}'=='true'" Tekqart Cookie = type=http-request, pattern=^https://www\.tekqart\.com/plugin\.php\?id=zqlj_sign(?:&.*)?$, requires-body=0, max-size=0, script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/tekqart.js, timeout=10
+Tekqart 打卡 = type=cron, cronexp="{{{CRON}}}", script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/tekqart.js, argument="{{{DEBUG}}}", timeout=60
 
 [MITM]
-hostname = %APPEND% www.tekqart.com
+#!REQUIREMENT "'{{{CAPTURE}}}'=='true'" hostname = %APPEND% www.tekqart.com

@@ -1,14 +1,14 @@
 #!name=V2EX 每日签到
-#!desc=支持 www.v2ex.com 和 edge.v2ex.com。登录后打开个人页或每日任务页抓取 Cookie，cron 使用最近抓取的域名和登录状态签到。
+#!desc=支持 www.v2ex.com 和 edge.v2ex.com。需要更新 Cookie 时开启 CAPTURE，登录后打开个人页或每日任务页，抓取后可关闭。定时签到使用已保存的登录状态。
 #!author=Codex
 #!homepage=https://www.v2ex.com/mission/daily
 #!icon=https://www.v2ex.com/favicon.ico
-#!arguments=DEBUG:false
-#!arguments-desc=DEBUG 设置为 true 时输出脱敏调试日志。
+#!arguments=DEBUG:false,CRON:1 9 * * *,CAPTURE:false
+#!arguments-desc=CAPTURE 设为 true 开启 Cookie 抓取，抓取后设回 false。CRON 为签到时间，例如 30 8 * * * 表示每天 08:30。DEBUG 设置为 true 时输出脱敏调试日志。
 
 [Script]
-V2EX Cookie = type=http-request, pattern=^https://(?:www|edge)\.v2ex\.com/(?:member/[^/?#]+|mission/daily)(?:[/?#].*)?$, requires-body=0, max-size=0, script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/v2ex.js, timeout=10
-V2EX 签到 = type=cron, cronexp="1 9 * * *%", script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/v2ex.js, argument=%DEBUG%, timeout=90
+#!REQUIREMENT "'{{{CAPTURE}}}'=='true'" V2EX Cookie = type=http-request, pattern=^https://(?:www|edge)\.v2ex\.com/(?:member/[^/?#]+|mission/daily)(?:[/?#].*)?$, requires-body=0, max-size=0, script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/v2ex.js, timeout=10
+V2EX 签到 = type=cron, cronexp="{{{CRON}}}", script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/v2ex.js, argument="{{{DEBUG}}}", timeout=90
 
 [MITM]
-hostname = %APPEND% www.v2ex.com, edge.v2ex.com
+#!REQUIREMENT "'{{{CAPTURE}}}'=='true'" hostname = %APPEND% www.v2ex.com, edge.v2ex.com
