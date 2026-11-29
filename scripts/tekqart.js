@@ -12,7 +12,8 @@
 
 const $ = new Env("Tekqart");
 
-const VERSION = "2026.07.13";
+const VERSION = "2026.11.29";
+const REQUEST_TIMEOUT = 20;
 const SIGN_PAGE_URL = "https://www.tekqart.com/plugin.php?id=zqlj_sign";
 const MY_RECORD_URL = `${SIGN_PAGE_URL}&tb=my`;
 const CK_KEY = "tekqart_cookie";
@@ -207,7 +208,7 @@ function makeHeaders(cookie, ua, referer) {
 
 function request(url, headers) {
   return new Promise((resolve) => {
-    $.get({ url, headers }, (error, response, body) => {
+    $.get({ url, headers, timeout: REQUEST_TIMEOUT }, (error, response, body) => {
       const status = response && (response.status || response.statusCode);
       resolve({
         error: error ? String(error) : "",

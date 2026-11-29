@@ -8,7 +8,7 @@
 
 [Script]
 #!REQUIREMENT "'{{{CAPTURE}}}'=='true'" Tekqart Cookie = type=http-request, pattern=^https://www\.tekqart\.com/plugin\.php\?id=zqlj_sign(?:&.*)?$, requires-body=0, max-size=0, script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/tekqart.js, timeout=10
-Tekqart 打卡 = type=cron, cronexp="{{{CRON}}}", script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/tekqart.js, argument="{{{DEBUG}}}", timeout=60
+Tekqart 打卡 = type=cron, cronexp="{{{CRON}}}", script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/tekqart.js, argument="{{{DEBUG}}}", timeout=75
 
 [MITM]
 #!REQUIREMENT "'{{{CAPTURE}}}'=='true'" hostname = %APPEND% www.tekqart.com
