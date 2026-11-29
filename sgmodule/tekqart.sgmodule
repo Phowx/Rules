@@ -3,7 +3,7 @@
 #!author=Codex
 #!homepage=https://www.tekqart.com/plugin.php?id=zqlj_sign
 #!icon=https://www.tekqart.com/favicon.ico
-#!arguments=SCRIPT_URL=https%3A%2F%2Fraw.githubusercontent.com%2FPhowx%2Fscript%2Fmain%2FRules%2Fscripts%2Ftekqart.js&CRON=20%209%20*%20*%20*&DEBUG=false
+#!arguments=SCRIPT_URL=https%3A%2F%2Fraw.githubusercontent.com%2FPhowx%2FRules%2Fmain%2Fscripts%2Ftekqart.js&CRON=20%209%20*%20*%20*&DEBUG=false
 #!arguments-desc=DEBUG 设置为 true 时输出脱敏调试日志。
 
 [Script]
