@@ -1,0 +1,10 @@
+#!name=LocalDevVPN
+#!desc=替代LocalDevVPN
+
+[General]
+
+tun-included-routes = %INSERT% 10.7.0.1/32
+
+[IP Rewrite]
+
+10.7.0.1 = reflect
