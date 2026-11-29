@@ -3,7 +3,7 @@
 #!author=Codex
 #!homepage=https://www.nodeseek.com
 #!icon=https://www.nodeseek.com/favicon.ico
-#!arguments=SCRIPT_URL=https%3A%2F%2Fraw.githubusercontent.com%2FPhowx%2Fscript%2Fmain%2FRules%2Fscripts%2Fnodeseek.js&CRON=10%209%20*%20*%20*&RANDOM=true
+#!arguments=SCRIPT_URL=https%3A%2F%2Fraw.githubusercontent.com%2FPhowx%2FRules%2Fmain%2Fscripts%2Fnodeseek.js&CRON=10%209%20*%20*%20*&RANDOM=true
 #!arguments-desc=RANDOM 设置为 true 使用随机签到，false 使用固定签到。
 
 [Script]
