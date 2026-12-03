@@ -13,3 +13,5 @@ DOMAIN-SUFFIX,steampowered.com
 # Termius
 DOMAIN-SUFFIX,split.io
 DOMAIN-SUFFIX,istatmenus.app
+# Apple gsa
+DOMAIN,gsa.apple.com
