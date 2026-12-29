@@ -1,13 +1,19 @@
 #!name=虎扑 · 拦截广告
-#!desc=拦截 goblin.hupu.com 的 interfaceAd/getOther 接口。需开启重写和 MitM。
-
-[Rule]
-DOMAIN,e-goblin.hupu.com
-DOMAIN,collect.hupu.com
-DOMAIN,ccdace.hupu.com
+#!desc=虎扑开屏/信息流/搜索广告精简与监测拦截（版本泛化，精确 MITM）
 
 [URL Rewrite]
-^https://goblin\.hupu\.com/\d+/\d+(?:\.\d+)+/interfaceAd/getOther(?:/v\d+)?(?:\?|$) _ reject
+(?i)^https://e-goblin\.hupu\.com/(?:rm|wm|bm|pm|newFilter)(?:\?.*)?$ _ reject
+
+[Map Local]
+# 开屏及其他 getOther 广告（含 /v数字 版本后缀）
+(?i)^https://goblin\.hupu\.com/\d+/\d+(?:\.\d+)+/interfaceAd/getOther/batch(?:\?.*)?$ data-type=base64 data="eyJhZF9jb2RlIjotNDEsImFkcyI6W119" status-code=200 header="Content-Type:application/json"
+(?i)^https://goblin\.hupu\.com/\d+/\d+(?:\.\d+)+/interfaceAd/getOther(?:/v\d+)?(?:\?.*)?$ data-type=base64 data="eyJhZF9jb2RlIjotNDEsInNob3dfdHlwZSI6MCwiYWRzIjpbXSwic3RhZ2VfdGltZXN0YW1wX21hcCI6e319" status-code=200 header="Content-Type:application/json"
+
+[Body Rewrite]
+# 社区推荐流：清理 ad_flow 中 is_ad=1 及同标志的 ad_poster/ad_inside_pop
+http-response-jq (?i)^https://bbs\.mobileapi\.hupu\.com/3/\d+(?:\.\d+)+/bbsallapi/recommend/v2/getRecommendList(?:\?.*)?$ '. as $original | try (if (.result.ad_flow | type) == "array" then .result.ad_flow |= map(select((try .is_ad catch null) != 1)) else . end | if (try .result.ad_poster.is_ad catch null) == 1 then del(.result.ad_poster) else . end | if (try .result.ad_inside_pop.is_ad catch null) == 1 then del(.result.ad_inside_pop) else . end) catch $original'
+# 搜索提示：仅当 result.banner.is_ad=1 时移除该 banner，异常结构原样保留
+http-response-jq (?i)^https://games\.mobileapi\.hupu\.com/3/\d+(?:\.\d+)+/search/v2/hintkeylist(?:\?.*)?$ '. as $original | try (if (try (.result | type) catch null) == "object" and (try (.result.banner | type) catch null) == "object" and (try (.result.banner.is_ad) catch null) == 1 then del(.result.banner) else . end) catch $original'
 
 [MITM]
-hostname = %APPEND% goblin.hupu.com
+hostname = %APPEND% goblin.hupu.com, e-goblin.hupu.com, bbs.mobileapi.hupu.com, games.mobileapi.hupu.com
