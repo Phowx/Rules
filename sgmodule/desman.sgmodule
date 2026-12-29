@@ -1,0 +1,18 @@
+#!name=德施曼智能 · 广告过滤
+#!desc=德施曼智能开屏/广告位与商城横幅数据精简（精确 MITM，幂等，异常结构原样保留）
+
+[Body Rewrite]
+# 启动配置：仅成功且 data 为数组时关闭布尔开关、清零数字广告位，保留其他字段
+http-response-jq (?i)^https://nyuwa\.dsmxp\.com/nyuwa/app/config/adConfigV2(?:\?.*)?$ '. as $original | try (if (try (.status == 1 and .success == true and (.data | type) == "array") catch false) then .data |= map(if type == "object" then (reduce ["adShakeIt","adPersonalized","adShow","openScreenAd"][] as $k (. ; if (try (has($k) and (.[$k] | type) == "boolean") catch false) then .[$k] = false else . end)) | (if (try (.advertisementInfo | type) catch null) == "object" then .advertisementInfo |= (reduce ["startUpPageAd","serviceBottomPageAd","personalCenterHeadAd","homePageAd","iconAd"][] as $k (. ; if (try (has($k) and (.[$k] | type) == "number") catch false) then .[$k] = 0 else . end)) else . end) else . end) else . end) catch $original'
+# 原生广告列表与弹窗：仅成功且 data 为数组时清空
+http-response-jq (?i)^https://nyuwa\.dsmxp\.com/nyuwa/advertise/get(?:\?.*)?$ '. as $original | try (if (try (.status == 1 and .success == true and (.data | type) == "array") catch false) then .data = [] else . end) catch $original'
+# H5 广告与弹窗接口：仅成功且 data 为数组时清空
+http-response-jq (?i)^https://vueh5\.dsmxp\.com/nyuwa_api/nyuwa/advertise/get(?:\?.*)?$ '. as $original | try (if (try (.status == 1 and .success == true and (.data | type) == "array") catch false) then .data = [] else . end) catch $original'
+http-response-jq (?i)^https://vueh5\.dsmxp\.com/nyuwa_api/nyuwa/homePagePopUp/appMallPopUpList(?:\?.*)?$ '. as $original | try (if (try (.status == 1 and .success == true and (.data | type) == "array") catch false) then .data = [] else . end) catch $original'
+# 社区 App 横幅：仅成功且 data 为数组时清空
+http-response-jq (?i)^https://vueh5\.dsmxp\.com/community_api/community/app/banner/list(?:\?.*)?$ '. as $original | try (if (try (.status == 1 and .success == true and (.data | type) == "array") catch false) then .data = [] else . end) catch $original'
+# 商城横幅：仅成功时清空 data 各对象中已有的 head/middle/bottom/headDefault 数组
+http-response-jq (?i)^https://vueh5\.dsmxp\.com/nyuwa_api/nyuwa/banner/list/mallV3(?:\?.*)?$ '. as $original | try (if (try (.status == 1 and .success == true and (.data | type) == "array") catch false) then .data |= map(if type == "object" then (reduce ["head","middle","bottom","headDefault"][] as $k (. ; if (try (has($k) and (.[$k] | type) == "array") catch false) then .[$k] = [] else . end)) else . end) else . end) catch $original'
+
+[MITM]
+hostname = %APPEND% nyuwa.dsmxp.com, vueh5.dsmxp.com
