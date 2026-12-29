@@ -1,0 +1,8 @@
+#!name=Reddit 去广告
+#!desc=Reddit 去广告 v2.0 | 首页与评论区 | Phowx
+
+[MITM]
+hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com
+
+[Script]
+RedditAdsV2 = type=http-response, pattern=(?i)^https://(?:gql\.reddit\.com|gql-fed\.reddit\.com)(?::[0-9]+)?(?:[/?#]|$), requires-body=1, max-size=5242880, script-path=https://raw.githubusercontent.com/Phowx/Rules/main/scripts/reddit.js
