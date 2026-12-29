@@ -1,5 +1,6 @@
 #!name=虎扑 · 拦截广告
 #!desc=虎扑开屏/信息流/搜索广告精简与监测拦截（版本泛化，精确 MITM）
+#!category=AdBlock
 
 [URL Rewrite]
 (?i)^https://e-goblin\.hupu\.com/(?:rm|wm|bm|pm|newFilter)(?:\?.*)?$ _ reject

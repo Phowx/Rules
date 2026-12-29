@@ -1,5 +1,6 @@
 #!name=Reddit 去广告
 #!desc=Reddit 去广告 v2.0 | 首页与评论区 | Phowx
+#!category=AdBlock
 
 [MITM]
 hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com
