@@ -1,0 +1,12 @@
+#!name=Railway12306
+#!desc=拦截 12306 广告接口，返回空广告响应。
+#!category=AdBlock
+
+[Map Local]
+# 广告列表：返回空广告 JSON（base64 保持字节精确）
+(?i)^https://ad\.12306\.cn(?::443)?/ad/ser/getAdList(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoiMDAiLCJtZXNzYWdlIjoi5peg5bm/5ZGK6L+U5ZueIn0=" status-code=200 header="Content-Type:application/json"
+# 监测上报：返回成功 JSON（base64 保持字节精确）
+(?i)^https://ad\.12306\.cn(?::443)?/ad/mon/mzc(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoyMDAsIm1lc3NhZ2UiOiJTVUNDRVNTIn0=" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% ad.12306.cn
