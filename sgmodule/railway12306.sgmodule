@@ -1,10 +1,10 @@
 #!name=Railway12306
-#!desc=拦截 12306 广告接口，返回空广告响应。
+#!desc=拦截 12306 广告接口，返回空广告响应（v1.1 开屏与轮播）。
 #!category=AdBlock
 
 [Map Local]
-# 广告列表：返回空广告 JSON（base64 保持字节精确）
-(?i)^https://ad\.12306\.cn(?::443)?/ad/ser/getAdList(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoiMDAiLCJtZXNzYWdlIjoi5peg5bm/5ZGK6L+U5ZueIn0=" status-code=200 header="Content-Type:application/json"
+# 广告列表：返回显式空列表（materialsList 为空）与 1 毫秒 skipTime，尝试缩短跳过提示；但不保证清除已有本地缓存。（base64 保持字节精确，chacheTime 为接口原始拼写）
+(?i)^https://ad\.12306\.cn(?::443)?/ad/ser/getAdList(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoiMDAiLCJtYXRlcmlhbHNMaXN0IjpbXSwiYWR2ZXJ0UGFyYW0iOnsic2tpcFRpbWUiOjEsInNraXBUaW1lQWdhaW4iOjAsInNob3dTa2lwQnRuIjowLCJjaGFjaGVUaW1lIjowLCJkaXNwbGF5TnVtRGkiOjB9fQ==" status-code=200 header="Content-Type:application/json|Cache-Control:no-store"
 # 监测上报：返回成功 JSON（base64 保持字节精确）
 (?i)^https://ad\.12306\.cn(?::443)?/ad/mon/mzc(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoyMDAsIm1lc3NhZ2UiOiJTVUNDRVNTIn0=" status-code=200 header="Content-Type:application/json"
 
