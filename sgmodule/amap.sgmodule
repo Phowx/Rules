@@ -1,9 +1,12 @@
 #!name=高德地图精简
-#!desc=高德地图去广告 v2.0 | 来源：可莉 https://hub.kelee.one | 本地适配：Phowx
+#!desc=高德地图去广告 v2.1 | 来源：可莉 https://hub.kelee.one | 本地适配：Phowx
 #!category=AdBlock
+#!arguments=TELEMETRY:false
+#!arguments-desc=TELEMETRY 设为 true 时拦截六项遥测与日志上报请求，并为 MITM 追加 m5-x.amap.com、awaken.amap.com；默认 false 不启用。
 
 [MITM]
-hostname = %APPEND% m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com
+#!REQUIREMENT "'{{{TELEMETRY}}}'!='true'" hostname = %APPEND% m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com
+#!REQUIREMENT "'{{{TELEMETRY}}}'=='true'" hostname = %APPEND% m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com, m5-x.amap.com, awaken.amap.com
 
 [Map Local]
 # [源规则 #1 L15] 开屏广告
@@ -18,6 +21,13 @@ hostname = %APPEND% m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, s
 (?i)^https://m5\.amap\.com/ws/info_bff/rankingCard\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # [源规则 #23 L76] 地点 - 搜索广告
 (?i)^https://m5\.amap\.com/ws/shield/search_business/process/marketingOperationStructured\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 遥测与日志上报（TELEMETRY）
+#!REQUIREMENT "'{{{TELEMETRY}}}'=='true'" (?i)^https://m5-x\.amap\.com/ws/shield/alc/collect(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoxLCJtZXNzYWdlIjoic3VjY2VzcyIsImRhdGEiOnRydWV9" status-code=200 header="Content-Type:application/json"
+#!REQUIREMENT "'{{{TELEMETRY}}}'=='true'" (?i)^https://m5\.amap\.com/ws/shield/nest/updatable/v1/log(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoxLCJtZXNzYWdlIjoic3VjY2VzcyIsImRhdGEiOnRydWV9" status-code=200 header="Content-Type:application/json"
+#!REQUIREMENT "'{{{TELEMETRY}}}'=='true'" (?i)^https://m5-x\.amap\.com//?ws/shield/amapstream/upload(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoiMSIsIm1lc3NhZ2UiOiJTdWNjZXNzZnVsLiIsInJlc3VsdCI6dHJ1ZSwiZGF0YSI6dHJ1ZX0=" status-code=200 header="Content-Type:application/json"
+#!REQUIREMENT "'{{{TELEMETRY}}}'=='true'" (?i)^https://awaken\.amap\.com/ws/h5_log(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoiMSIsIm1lc3NhZ2UiOiJTdWNjZXNzZnVsLiIsInJlc3VsdCI6InRydWUifQ==" status-code=200 header="Content-Type:application/json"
+#!REQUIREMENT "'{{{TELEMETRY}}}'=='true'" (?i)^https://m5\.amap\.com/ws/aos/appraise/comment/browser/report(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoxLCJtZXNzYWdlIjoiU3VjY2Vzc2Z1bCIsInJlc3VsdCI6InRydWUifQ==" status-code=200 header="Content-Type:application/json"
+#!REQUIREMENT "'{{{TELEMETRY}}}'=='true'" (?i)^https://m5\.amap\.com/ws/shield/search/data_report(?:\?.*)?$ data-type=base64 data="eyJjb2RlIjoxLCJtZXNzYWdlIjoiU3VjY2Vzc2Z1bCIsInJlc3VsdCI6InRydWUifQ==" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
 # [源规则 #2 L18] 配置文件
